@@ -35,6 +35,7 @@ export const site = {
     { label: "Cleaning Services", href: `${base}#services` },
     { label: "Commercial", href: `${base}#commercial` },
     { label: "About Us", href: `${base}#about` },
+    { label: "Meet Rachel", href: `${base}#meet-rachel` },
     { label: "Contact Us", href: `${base}#contact` },
   ],
   mapEmbedUrl:
@@ -45,12 +46,22 @@ export const site = {
     hero: `${base}images/kitchen-dark-cabinets.jpg`,
     og: `${base}images/kitchen-dark-cabinets.jpg`,
     about: `${base}images/kitchen-white-peonies.jpg`,
-    portrait: `${base}images/rachel-portrait.jpg`,
+    portrait: `${base}images/rachel-bio-square.jpg`,
+    bioPortrait: `${base}images/rachel-bio-portrait.jpg`,
+    bioPortraitWebp: `${base}images/rachel-bio-portrait.webp`,
     feature: `${base}images/living-dining-open.jpg`,
     featureAlt: `${base}images/living-room-modern.jpg`,
     exterior: `${base}images/home-exterior-dusk.jpg`,
     texture: `${base}images/texture-soft-light.jpg`,
   },
+} as const;
+
+export const bio = {
+  eyebrow: "Owner and Lead Cleaner",
+  paragraphs: [
+    "Hi, I'm Rachel Ryan, owner and lead cleaner at Rachel's Cleaning and Home Watch Services. I run a local business based in San Carlos Park, Fort Myers, and I care for homes across Southwest Florida.",
+    "I offer residential cleaning, from regular weekly, biweekly, or monthly maintenance to deep cleans, move-outs, Airbnb turnovers, and carpet shampooing, along with commercial cleaning and home watch. I'd love to help you keep your home clean, comfortable, and well looked after.",
+  ],
 } as const;
 
 export const services = [

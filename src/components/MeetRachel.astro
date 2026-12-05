@@ -1,0 +1,138 @@
+---
+import { site, bio } from "../data/site";
+
+const base = import.meta.env.BASE_URL.endsWith("/")
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+---
+
+<section class="section meet" id="meet-rachel" aria-labelledby="meet-heading">
+  <div class="container meet-grid">
+    <figure class="meet-photo">
+      <div class="frame">
+        <picture>
+          <source type="image/webp" srcset={site.images.bioPortraitWebp} />
+          <img
+            src={site.images.bioPortrait}
+            alt="Rachel Ryan, owner and lead cleaner at Rachel's Cleaning and Home Watch Services"
+            width="800"
+            height="1000"
+            loading="lazy"
+          />
+        </picture>
+      </div>
+      <figcaption>
+        <strong>{site.owner}</strong>
+        <span>{bio.eyebrow}</span>
+      </figcaption>
+    </figure>
+
+    <div class="meet-copy">
+      <p class="eyebrow">{bio.eyebrow}</p>
+      <h2 id="meet-heading" class="section-title">
+        Meet <span class="accent">Rachel</span>
+      </h2>
+      {bio.paragraphs.map((paragraph) => <p class="lead">{paragraph}</p>)}
+      <div class="actions">
+        <a class="btn btn-outline" href={site.phoneHref}>Call {site.phone}</a>
+        <a class="btn btn-primary" href={`${base}#quote`}>Get a Quote</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .meet {
+    background: var(--pink-blush);
+  }
+
+  .meet-grid {
+    display: grid;
+    gap: 2.25rem;
+    align-items: center;
+  }
+
+  .meet-photo {
+    margin: 0 auto;
+    width: min(100%, 360px);
+    position: relative;
+  }
+
+  .meet-photo::before {
+    content: "";
+    position: absolute;
+    inset: 1.15rem -0.85rem -0.85rem 0.85rem;
+    background: color-mix(in srgb, var(--pink-soft) 85%, var(--pink-hot));
+    border-radius: 28px;
+    z-index: 0;
+  }
+
+  .frame {
+    position: relative;
+    z-index: 1;
+    border-radius: 24px;
+    overflow: hidden;
+    background: white;
+    box-shadow: var(--shadow-lg);
+    border: 4px solid white;
+    outline: 1px solid color-mix(in srgb, var(--pink-hot) 22%, white);
+  }
+
+  .frame img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: center 15%;
+    display: block;
+  }
+
+  figcaption {
+    position: relative;
+    z-index: 1;
+    margin-top: 1.15rem;
+    text-align: center;
+  }
+
+  figcaption strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  figcaption span {
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .meet-copy .lead {
+    max-width: 38rem;
+  }
+
+  .meet-copy .lead + .lead {
+    margin-top: -0.25rem;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.85rem;
+  }
+
+  @media (min-width: 900px) {
+    .meet-grid {
+      grid-template-columns: minmax(280px, 0.78fr) 1.22fr;
+      gap: 4rem;
+    }
+
+    .meet-photo {
+      width: 100%;
+      max-width: 420px;
+      margin: 0;
+    }
+  }
+</style>

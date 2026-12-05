@@ -62,6 +62,7 @@ export const bio = {
   paragraphs: [
     "Hi, I'm Rachel Ryan, a local mom and the owner of Rachel's Cleaning and Home Watch Services. I started this business as a way to take care of myself and my daughter, and in just a few short years it has grown into a team. I still work right alongside my crew and stay involved in the day-to-day operations.",
     "I focus on using the safest products that are also the most effective. Cleaning isn't just a job for me. It's something I take real pride in, and nothing beats seeing my customers happy.",
+    "I'm proud to run a women-owned business, and I treat every home like it's my own. My clients tell me they notice that in the details. Whether your house is full of kids, pets, or both, I use products that are safe for your whole family. Along with regular and deep cleaning, we offer home watch, so your home is looked after while you're away.",
     "I'm based in Fort Myers and travel to the surrounding areas. If you'd like to set up an appointment, please reach out. I'd love to help.",
   ],
 } as const;

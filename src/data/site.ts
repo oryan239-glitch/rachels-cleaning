@@ -66,6 +66,35 @@ export const bio = {
   ],
 } as const;
 
+// Highlights and quotes are taken only from real Google reviews for this business.
+// "Sends photos when the job is done" and "On time, honest and trustworthy"
+// were not kept because they were not supported by the reviews we could verify.
+export const clientHighlights = [
+  "Incredible attention to detail",
+  "Treats your home like her own",
+  "Great with kids and pets",
+  "Fast, friendly, and efficient",
+  "Exceeds expectations and earns repeat business",
+] as const;
+
+export const googleReviews = [
+  {
+    quote:
+      "Rachel far exceeded our expectations and will earn our repeated business!! Even our kids were so excited to see their rooms.",
+    name: "Catie W.",
+  },
+  {
+    quote:
+      "There is such attention to detail. It's almost as if she were cleaning her own home.",
+    name: "Mariah S.",
+  },
+  {
+    quote:
+      "Rachel has been cleaning my house and I have 2 active hairy dogs. Her cleaning has been perfection.",
+    name: "Elaine G.",
+  },
+] as const;
+
 export const services = [
   {
     id: "regular-maintenance",

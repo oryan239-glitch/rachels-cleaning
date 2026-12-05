@@ -35,7 +35,7 @@ export const site = {
     { label: "Cleaning Services", href: `${base}#services` },
     { label: "Commercial", href: `${base}#commercial` },
     { label: "About Us", href: `${base}#about` },
-    { label: "Meet Rachel", href: `${base}#meet-rachel` },
+    { label: "Meet Rachel", href: `${base}meet-rachel/` },
     { label: "Contact Us", href: `${base}#contact` },
   ],
   mapEmbedUrl:

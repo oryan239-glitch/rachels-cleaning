@@ -2,13 +2,17 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Hero from "../components/Hero.astro";
 import WhyChooseUs from "../components/WhyChooseUs.astro";
-import MeetRachel from "../components/MeetRachel.astro";
 import Services from "../components/Services.astro";
 import FeatureStats from "../components/FeatureStats.astro";
 import FAQ from "../components/FAQ.astro";
 import Testimonials from "../components/Testimonials.astro";
 import Contact from "../components/Contact.astro";
+import MeetRachel from "../components/MeetRachel.astro";
 import { site } from "../data/site";
+
+const base = import.meta.env.BASE_URL.endsWith("/")
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
 ---
 
 <BaseLayout
@@ -17,10 +21,15 @@ import { site } from "../data/site";
 >
   <Hero />
   <WhyChooseUs />
-  <MeetRachel />
   <Services />
   <FeatureStats />
   <FAQ />
   <Testimonials />
   <Contact />
+  <MeetRachel />
+  <script define:vars={{ meetPath: `${base}meet-rachel/` }}>
+    if (location.hash === "#meet-rachel") {
+      location.replace(meetPath);
+    }
+  </script>
 </BaseLayout>

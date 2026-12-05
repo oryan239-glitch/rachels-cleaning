@@ -3,6 +3,20 @@ import { site } from "../data/site";
 const base = import.meta.env.BASE_URL.endsWith("/")
   ? import.meta.env.BASE_URL
   : `${import.meta.env.BASE_URL}/`;
+
+const currentPath = Astro.url.pathname.endsWith("/")
+  ? Astro.url.pathname
+  : `${Astro.url.pathname}/`;
+
+const isActive = (href: string) => {
+  const path = href.split("#")[0];
+  if (!path) return false;
+  const normalized = path.endsWith("/") ? path : `${path}/`;
+  if (normalized === base) {
+    return currentPath === base || currentPath === "/";
+  }
+  return currentPath === normalized || currentPath.startsWith(normalized);
+};
 ---
 
 <header class="site-header">
@@ -19,7 +33,11 @@ const base = import.meta.env.BASE_URL.endsWith("/")
     </a>
 
     <nav class="nav-desktop" aria-label="Primary">
-      {site.nav.map((item) => <a href={item.href}>{item.label}</a>)}
+      {site.nav.map((item) => (
+        <a href={item.href} aria-current={isActive(item.href) ? "page" : undefined} class:list={[{ "is-active": isActive(item.href) }]}>
+          {item.label}
+        </a>
+      ))}
     </nav>
 
     <div class="header-actions">
@@ -41,7 +59,11 @@ const base = import.meta.env.BASE_URL.endsWith("/")
   </div>
 
   <nav class="nav-mobile" id="mobile-nav" aria-label="Mobile" hidden>
-    {site.nav.map((item) => <a href={item.href}>{item.label}</a>)}
+    {site.nav.map((item) => (
+        <a href={item.href} aria-current={isActive(item.href) ? "page" : undefined} class:list={[{ "is-active": isActive(item.href) }]}>
+          {item.label}
+        </a>
+      ))}
     <a class="btn btn-outline" href={site.phoneHref}>{site.phone}</a>
     <a class="btn btn-primary" href={`${base}#quote`}>{site.cta.primary}</a>
   </nav>
@@ -115,7 +137,8 @@ const base = import.meta.env.BASE_URL.endsWith("/")
   }
 
   .nav-desktop a:hover,
-  .nav-desktop a:focus-visible {
+  .nav-desktop a:focus-visible,
+  .nav-desktop a.is-active {
     color: var(--pink-deep);
     background: var(--pink-soft);
   }
@@ -181,6 +204,13 @@ const base = import.meta.env.BASE_URL.endsWith("/")
     padding: 0.9rem 0.5rem;
     font-weight: 600;
     border-bottom: 1px solid var(--line);
+  }
+
+  .nav-mobile a.is-active:not(.btn) {
+    color: var(--pink-deep);
+    background: var(--pink-soft);
+    border-radius: 12px;
+    border-bottom-color: transparent;
   }
 
   .nav-mobile .btn {

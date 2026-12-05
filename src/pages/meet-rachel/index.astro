@@ -1,0 +1,13 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import MeetRachel from "../../components/MeetRachel.astro";
+import { site } from "../../data/site";
+---
+
+<BaseLayout
+  title="Meet Rachel | Rachel's Cleaning and Home Watch Services"
+  description={`Meet Rachel Ryan, the local mom and owner of Rachel's Cleaning and Home Watch Services in Fort Myers and San Carlos Park. Read her story and what her clients say, then request a quote. Call ${site.phone}.`}
+  path="/meet-rachel/"
+>
+  <MeetRachel headingLevel="h1" />
+</BaseLayout>

@@ -4,6 +4,12 @@ import { site, bio, clientHighlights, googleReviews } from "../data/site";
 const base = import.meta.env.BASE_URL.endsWith("/")
   ? import.meta.env.BASE_URL
   : `${import.meta.env.BASE_URL}/`;
+
+interface Props {
+  headingLevel?: "h1" | "h2";
+}
+
+const { headingLevel: Heading = "h2" } = Astro.props;
 ---
 
 <section class="section meet" id="meet-rachel" aria-labelledby="meet-heading">
@@ -29,9 +35,9 @@ const base = import.meta.env.BASE_URL.endsWith("/")
 
     <div class="meet-copy">
       <p class="eyebrow">{bio.eyebrow}</p>
-      <h2 id="meet-heading" class="section-title">
+      <Heading id="meet-heading" class="section-title">
         Meet <span class="accent">Rachel</span>
-      </h2>
+      </Heading>
       {bio.paragraphs.map((paragraph) => <p class="lead">{paragraph}</p>)}
       <div class="actions">
         <a class="btn btn-outline" href={site.phoneHref}>Call {site.phone}</a>

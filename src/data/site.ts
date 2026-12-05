@@ -57,10 +57,12 @@ export const site = {
 } as const;
 
 export const bio = {
-  eyebrow: "Owner and Lead Cleaner",
+  eyebrow: "Local Mom and Owner",
+  caption: "Owner",
   paragraphs: [
-    "Hi, I'm Rachel Ryan, owner and lead cleaner at Rachel's Cleaning and Home Watch Services. I run a local business based in San Carlos Park, Fort Myers, and I care for homes across Southwest Florida.",
-    "I offer residential cleaning, from regular weekly, biweekly, or monthly maintenance to deep cleans, move-outs, Airbnb turnovers, and carpet shampooing, along with commercial cleaning and home watch. I'd love to help you keep your home clean, comfortable, and well looked after.",
+    "Hi, I'm Rachel Ryan, a local mom and the owner of Rachel's Cleaning and Home Watch Services. I started this business as a way to take care of myself and my daughter, and in just a few short years it has grown into a team. I still work right alongside my crew and stay involved in the day-to-day operations.",
+    "I focus on using the safest products that are also the most effective. Cleaning isn't just a job for me. It's something I take real pride in, and nothing beats seeing my customers happy.",
+    "I'm based in Fort Myers and travel to the surrounding areas. If you'd like to set up an appointment, please reach out. I'd love to help.",
   ],
 } as const;
 

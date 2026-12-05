@@ -1,5 +1,5 @@
 ---
-import { site, bio, clientHighlights, googleReviews } from "../data/site";
+import { site, bio, clientHighlights, googleReviews, googleListing } from "../data/site";
 
 const base = import.meta.env.BASE_URL.endsWith("/")
   ? import.meta.env.BASE_URL
@@ -40,8 +40,8 @@ const { headingLevel: Heading = "h2" } = Astro.props;
       </Heading>
       {bio.paragraphs.map((paragraph) => <p class="lead">{paragraph}</p>)}
       <div class="actions">
-        <a class="btn btn-outline" href={site.phoneHref}>Call {site.phone}</a>
-        <a class="btn btn-primary" href={`${base}#quote`}>Get a Quote</a>
+        <a class="btn btn-primary" href={`${base}#quote`}>Get a free quote</a>
+        <a class="btn btn-outline" href={site.phoneHref}>{site.phone}</a>
       </div>
     </div>
   </div>
@@ -75,6 +75,20 @@ const { headingLevel: Heading = "h2" } = Astro.props;
         ))
       }
     </div>
+      <div class="google-more">
+        <p class="google-rating">
+          <span class="stars" aria-label={`${googleListing.rating} stars`}>★★★★★</span>
+          <span>{googleListing.rating} on Google</span>
+        </p>
+        <a
+          class="btn btn-outline google-link"
+          href={googleListing.url}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          See all reviews on Google
+        </a>
+      </div>
   </div>
 </section>
 
@@ -255,6 +269,29 @@ const { headingLevel: Heading = "h2" } = Astro.props;
     font-style: normal;
     font-weight: 700;
     color: var(--ink);
+    font-size: 0.92rem;
+  }
+
+  .google-more {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem 1.25rem;
+    margin-top: 1.35rem;
+  }
+
+  .google-rating {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.7rem;
+    margin: 0;
+    font-weight: 650;
+  }
+
+  .google-link {
+    padding: 0.55rem 1rem;
     font-size: 0.92rem;
   }
 

@@ -96,6 +96,18 @@ export const googleReviews = [
   },
 ] as const;
 
+// Verified 2026-12-05 on Google Maps (opened the listing):
+// name "Rachels Cleaning And Home Watch Services LLC", phone (239) 345-0000,
+// address 18584 Miami Blvd, Fort Myers, FL 33967, women-owned, website rachelscleaningswfl.com.
+// Rating 5.0 was shown on the Google Maps listing. No review count was shown there,
+// so googleReviewCount is omitted on purpose.
+export const googleListing = {
+  url: "https://www.google.com/maps/place/?q=place_id:ChIJj2RAiO4X24gRgUHcPSHA0K4",
+  placeId: "ChIJj2RAiO4X24gRgUHcPSHA0K4",
+  rating: "5.0",
+  ratingSource: "Google Maps",
+} as const;
+
 export const services = [
   {
     id: "regular-maintenance",

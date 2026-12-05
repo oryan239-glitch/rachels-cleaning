@@ -1,8 +1,18 @@
 {
   "name": "rachels-cleaning",
+  "main": "worker/index.js",
   "compatibility_date": "2025-10-01",
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "404-page"
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    // Only the quote endpoint runs the Worker; everything else is served as static files.
+    "run_worker_first": ["/api/*"]
+  },
+  "vars": {
+    "LEAD_TO": "rachelscleaning123@gmail.com",
+    "LEAD_FROM": "Rachel's Cleaning Website <quotes@servicetechhub.com>"
   }
+  // Secret (set in Cloudflare, not in git): RESEND_API_KEY — sending-only Resend key
+  // "rachels-cleaning-quote-form", restricted to servicetechhub.com.
 }

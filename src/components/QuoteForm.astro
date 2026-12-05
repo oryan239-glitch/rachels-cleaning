@@ -1,8 +1,7 @@
 ---
 import { site, residentialServices, commercialServices } from "../data/site";
 
-const formSubmitAction = `https://formsubmit.co/${site.email}`;
-const subject = "New quote request — Rachel's Cleaning";
+const formAction = "/api/quote";
 const serviceOptions = [...residentialServices, ...commercialServices].map((service) => ({
   id: service.id,
   title: service.title,
@@ -15,12 +14,9 @@ const frequencyOptions = ["One-time", "Weekly", "Biweekly", "Monthly"];
 <form
   class="quote-form"
   id="quote-form"
-  action={formSubmitAction}
+  action={formAction}
   method="POST"
 >
-  <input type="hidden" name="_subject" value={subject} />
-  <input type="hidden" name="_captcha" value="false" />
-  <input type="hidden" name="_template" value="table" />
   <input type="hidden" name="_next" id="form-next" value={`${site.url}/#quote-sent`} />
   {/* Honeypot — leave empty; bots that fill it are discarded */}
   <input
@@ -113,7 +109,7 @@ const frequencyOptions = ["One-time", "Weekly", "Biweekly", "Monthly"];
     <div class="actions">
       <button class="btn btn-primary" type="submit">{site.cta.primary}</button>
       <p class="hint">
-        Sends straight to Rachel—no email app needed. First-time submissions may ask her to confirm once via FormSubmit.
+        Sends straight to Rachel—no email app needed.
       </p>
     </div>
   </div>

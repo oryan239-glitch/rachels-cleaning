@@ -92,3 +92,14 @@ ASSETS.md                   # photo inventory
 - Phone: `(239) 345-0000`
 - Email: `rachelscleaning123@gmail.com`
 - Address: San Carlos Park, Fort Myers, FL 33967
+
+## Quote form / deploys (Dec 2026)
+
+The quote form posts to `/api/quote`, handled by `worker/index.js` (Cloudflare Worker `rachels-cleaning`,
+static assets + `run_worker_first: ["/api/*"]`). It emails leads via Resend from
+`quotes@servicetechhub.com` to `LEAD_TO` (rachelscleaning123@gmail.com), reply-to = customer email.
+Secret `RESEND_API_KEY` (Resend key "rachels-cleaning-quote-form", sending-only) lives in Cloudflare.
+
+**Do not deploy by uploading a dist zip in the dashboard as an assets-only upload** — that would drop the
+Worker and break the form. Deploy with `wrangler deploy` (uses wrangler.jsonc) or the Workers
+assets-upload-session + script PUT API, keeping the Worker module and bindings.
